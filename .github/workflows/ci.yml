@@ -1,0 +1,44 @@
+# Проверка: проект собирается и отвечает по HTTPS через nginx
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  docker-compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Проверить, что секреты не попали в репозиторий
+        run: |
+          if git ls-files | grep -E '(^|/)\.env$|\.pem$|\.key$|^certs/'; then
+            echo "В репозитории есть .env, ключи или сертификаты!"; exit 1
+          fi
+
+      - name: Подготовить .env и сертификат
+        run: |
+          cp .env.example .env
+          sh deploy/scripts/gen-certs.sh
+
+      - name: Собрать и запустить
+        run: docker compose up -d --build --wait
+
+      - name: docker compose ps
+        run: docker compose ps
+
+      - name: Проверить сайт и API через HTTPS
+        run: |
+          curl -fsSk --resolve bladeteam.localhost:443:127.0.0.1 https://bladeteam.localhost/ -o /dev/null
+          curl -fsSk -i --resolve bladeteam.localhost:443:127.0.0.1 https://bladeteam.localhost/api/health
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1/)" = "301"
+
+      - name: Логи при ошибке
+        if: failure()
+        run: docker compose logs
+
+      - name: Остановить
+        if: always()
+        run: docker compose down -v

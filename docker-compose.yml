@@ -1,0 +1,57 @@
+# Blade Team — запуск всего проекта одной командой: docker compose up -d --build
+# Снаружи открыт только nginx (80 → редирект, 443 → HTTPS).
+name: bladeteam
+
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: bladeteam-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+    depends_on:
+      frontend:
+        condition: service_started
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    networks: [web]
+
+  frontend:
+    build: ./frontend
+    container_name: bladeteam-frontend
+    expose:
+      - "80"
+    restart: unless-stopped
+    networks: [web]
+
+  backend:
+    build: ./backend
+    container_name: bladeteam-backend
+    env_file:
+      - path: .env       # необязательный: без него backend работает на демо-данных
+        required: false
+    environment:
+      PORT: 3000
+      NODE_ENV: production
+    expose:
+      - "3000"
+    volumes:
+      - uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+    networks: [web]
+
+volumes:
+  uploads:
+
+networks:
+  web:

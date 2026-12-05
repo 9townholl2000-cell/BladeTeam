@@ -1,0 +1,18 @@
+{
+  "name": "bladeteam-backend",
+  "version": "2.0.0",
+  "private": true,
+  "description": "API клуба Blade Team: Express + Supabase",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/*.test.js",
+    "check-db": "node scripts/check-db.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "express": "^4.21.0"
+  }
+}

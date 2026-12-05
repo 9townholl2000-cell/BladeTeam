@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Личный кабинет — Blade Team</title>
+  <link rel="icon" href="/assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Oswald:wght@500;600&display=swap">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/cabinet.css">
+</head>
+<body class="cab">
+
+<header class="cab-header">
+  <div class="wrap cab-header__row">
+    <a class="brand" href="/">BLADE<span>TEAM</span></a>
+    <span class="cab-header__title">Личный кабинет</span>
+    <div class="cab-header__user" id="userBox"></div>
+  </div>
+</header>
+
+<main class="wrap cab-main">
+  <!-- Вход и регистрация -->
+  <section class="login" id="loginView" hidden>
+    <div class="login__intro">
+      <h1 id="loginTitle">Вход в кабинет</h1>
+      <p class="muted">Тренер, спортсмены и родители входят по номеру телефона и паролю. Нет аккаунта? Зарегистрируйтесь за минуту.</p>
+      <div class="demo" id="demoBox" hidden>
+        <p class="demo__title">Демо-режим без базы данных</p>
+        <p class="muted">Нажмите на роль, чтобы подставить телефон. Пароль по умолчанию: <b>1234</b></p>
+        <div class="demo__roles" id="demoRoles">
+          <button type="button" class="btn btn--line btn--sm" data-phone="+79001112233">Тренер</button>
+          <button type="button" class="btn btn--line btn--sm" data-phone="+79002223344">Спортсмен</button>
+          <button type="button" class="btn btn--line btn--sm" data-phone="+79003334455">Родитель</button>
+        </div>
+      </div>
+    </div>
+    <div class="login__box">
+      <div class="tabs" role="tablist">
+        <button class="chip is-active" role="tab" aria-selected="true" data-tab="login">Вход</button>
+        <button class="chip" role="tab" aria-selected="false" data-tab="register">Регистрация</button>
+      </div>
+
+      <form class="login__form" id="loginForm" novalidate>
+        <label class="field">Телефон
+          <input class="input" name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required>
+        </label>
+        <label class="field">Пароль
+          <input class="input" name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="btn btn--accent" type="submit">Войти</button>
+        <p class="form-msg is-bad" id="loginMsg" role="alert"></p>
+      </form>
+
+      <form class="login__form" id="registerForm" novalidate hidden>
+        <fieldset class="roles-pick">
+          <legend>Кто вы</legend>
+          <label><input type="radio" name="role" value="athlete" checked><span>Спортсмен</span></label>
+          <label><input type="radio" name="role" value="parent"><span>Родитель</span></label>
+        </fieldset>
+        <div class="two">
+          <label class="field">Имя<input class="input" name="firstName" autocomplete="given-name" required></label>
+          <label class="field">Фамилия<input class="input" name="lastName" autocomplete="family-name"></label>
+        </div>
+        <label class="field">Телефон
+          <input class="input" name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required>
+        </label>
+        <label class="field">Пароль (от 6 символов)
+          <input class="input" name="password" type="password" autocomplete="new-password" minlength="6" required>
+        </label>
+        <label class="field" data-for="athlete">Группа
+          <select class="input" name="groupId"></select>
+        </label>
+        <div data-for="parent" hidden>
+          <div class="two">
+            <label class="field">Имя ребёнка<input class="input" name="childFirstName"></label>
+            <label class="field">Фамилия ребёнка<input class="input" name="childLastName" placeholder="если другая"></label>
+          </div>
+          <label class="field">Группа ребёнка
+            <select class="input" name="childGroupId"></select>
+          </label>
+        </div>
+        <button class="btn btn--accent" type="submit">Зарегистрироваться</button>
+        <p class="form-msg is-bad" id="registerMsg" role="alert"></p>
+        <p class="hint">Тренер Магомед уже зарегистрирован клубом, его аккаунт создавать не нужно.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Экран роли рисуется сюда -->
+  <section id="roleView" hidden></section>
+</main>
+
+<dialog class="media-dialog" id="mediaDialog" aria-label="Просмотр">
+  <button class="media-dialog__close" id="mediaClose" aria-label="Закрыть">×</button>
+  <div class="media-dialog__body" id="mediaBody"></div>
+  <p class="media-dialog__title" id="mediaTitle"></p>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/js/cabinet/app.js"></script>
+</body>
+</html>

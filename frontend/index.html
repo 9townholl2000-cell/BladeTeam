@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blade Team — клуб ММА в Новосибирске</title>
+  <meta name="description" content="Клуб смешанных единоборств Blade Team: взрослая и детская группы ММА, персональные тренировки, первое занятие бесплатно. Новосибирск, ул. Гоголя, 15.">
+  <link rel="icon" href="/assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Oswald:wght@500;600&display=swap">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+
+<header class="header" id="top">
+  <div class="wrap header__row">
+    <a class="brand" href="#top" aria-label="Blade Team, на главную">BLADE<span>TEAM</span></a>
+    <nav class="nav" id="nav" aria-label="Разделы сайта">
+      <a href="#training">Тренировки</a>
+      <a href="#prices">Цены</a>
+      <a href="#coach">Тренер</a>
+      <a href="#gallery">Галерея</a>
+      <a href="#competitions">Соревнования</a>
+      <a href="#merch">Мерч</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+      <a class="nav__cabinet" href="/cabinet.html">Личный кабинет</a>
+    </nav>
+    <a class="btn btn--accent btn--sm header__cta" href="#trial">Пробное бесплатно</a>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span></button>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Первый экран -->
+  <section class="hero">
+    <img class="hero__img" src="/assets/img/group.jpg" alt="Спортсмены Blade Team в зале после тренировки" fetchpriority="high">
+    <div class="wrap hero__content">
+      <p class="hero__kicker">Клуб смешанных единоборств · Новосибирск</p>
+      <h1 class="hero__title">Тренируйся<br>с командой</h1>
+      <p class="hero__lead">Взрослая и детская группы ММА в центре города. Ударная техника, борьба, партер и спарринги под контролем тренера. Первое занятие бесплатно.</p>
+      <div class="hero__actions">
+        <a class="btn btn--accent" href="#trial">Записаться на пробное</a>
+        <a class="btn btn--line hero__btn-line" href="#prices">Цены и расписание</a>
+      </div>
+    </div>
+    <div class="wrap">
+      <dl class="facts">
+        <div><dt>5,0</dt><dd>рейтинг в 2ГИС</dd></div>
+        <div><dt>2</dt><dd>группы: взрослые и дети</dd></div>
+        <div><dt>5</dt><dd>тренировок в неделю</dd></div>
+        <div><dt>0 ₽</dt><dd>первое занятие</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 2. Тренировки и расписание -->
+  <section class="section" id="training">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="section__num">01</p>
+        <h2>Тренировки</h2>
+        <p class="section__lead">Одна дисциплина, которой мы занимаемся всерьёз: смешанные единоборства. Каждое занятие включает разминку и ОФП, технику и отработку в парах.</p>
+      </div>
+      <div class="groups" id="groups"></div>
+      <div class="week" aria-label="Расписание на неделю">
+        <table class="week__table" id="week"></table>
+      </div>
+      <ul class="disciplines">
+        <li><b>Ударная техника</b><span>Стойка, передвижение, удары руками и ногами, защита.</span></li>
+        <li><b>Борьба</b><span>Проходы в ноги, броски, работа у сетки и выходы из захватов.</span></li>
+        <li><b>Партер</b><span>Контроль, переходы, болевые и удушающие приёмы.</span></li>
+        <li><b>Спарринги</b><span>Вольные и тематические спарринги по уровню подготовки.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. Цены -->
+  <section class="section section--dark" id="prices">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="section__num">02</p>
+        <h2>Цены</h2>
+        <p class="section__lead">Абонемент оплачивается раз в месяц. Пробное занятие для новичков бесплатно в любой группе.</p>
+      </div>
+      <div class="prices" id="tariffs"></div>
+      <p class="note">Цены по данным клуба на 2026 год, не являются публичной офертой.</p>
+    </div>
+  </section>
+
+  <!-- 4. Запись на пробное -->
+  <section class="section trial" id="trial">
+    <div class="wrap trial__grid">
+      <div>
+        <p class="section__num">03</p>
+        <h2>Первое занятие бесплатно</h2>
+        <p class="section__lead">Оставьте имя и телефон, тренер перезвонит, подберёт группу и расскажет, что взять с собой.</p>
+        <ol class="steps">
+          <li>Оставляете заявку на сайте</li>
+          <li>Тренер звонит и согласует день</li>
+          <li>Приходите в спортивной форме, перчатки дадим в зале</li>
+        </ol>
+      </div>
+      <form class="trial__form" id="trialForm" novalidate>
+        <label class="field">Имя
+          <input class="input" name="name" autocomplete="given-name" required minlength="2" maxlength="100" placeholder="Как к вам обращаться">
+        </label>
+        <label class="field">Телефон
+          <input class="input" name="phone" type="tel" autocomplete="tel" required placeholder="+7 900 000-00-00">
+        </label>
+        <label class="field">Группа
+          <select class="input" name="groupId" id="trialGroup">
+            <option value="1">Взрослая группа ММА</option>
+            <option value="2">Детская группа ММА</option>
+          </select>
+        </label>
+        <button class="btn btn--accent" type="submit">Отправить заявку</button>
+        <p class="trial__legal">Нажимая кнопку, вы соглашаетесь на обработку имени и телефона для связи по заявке.</p>
+        <p class="form-msg" id="trialMsg" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 5. Тренер -->
+  <section class="section" id="coach">
+    <div class="wrap coach">
+      <img class="coach__photo" src="/assets/img/coach.jpg" alt="Магомед Цечоев, главный тренер Blade Team" loading="lazy">
+      <div class="coach__text">
+        <p class="section__num">04</p>
+        <h2>Магомед Цечоев</h2>
+        <p class="coach__role">Главный тренер клуба</p>
+        <p>Ведёт взрослую и детскую группы и персональные тренировки. В отзывах ученики и родители чаще всего пишут про индивидуальный подход: тренер следит за техникой каждого и подбирает нагрузку по уровню.</p>
+        <blockquote class="coach__quote">«Сын занимается 3 года. Лучший тренер из всех, с кем тренировался. Ездим из Заельцовского района ради тренера».<cite>Юлия, отзыв в 2ГИС</cite></blockquote>
+        <div class="coach__actions">
+          <a class="btn" href="#trial">Записаться к тренеру</a>
+          <a class="btn btn--line" href="#reviews">Отзывы учеников</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Галерея и микро-разборы -->
+  <section class="section section--tint" id="gallery">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="section__num">05</p>
+        <h2>Галерея и разборы</h2>
+        <p class="section__lead">Короткие видео с тренировок. Разборы длятся до 15 секунд: тренер показывает приём, а пропустившие тренировку смотрят его дома.</p>
+      </div>
+      <div class="filters" role="tablist" aria-label="Фильтр галереи" id="galleryFilters">
+        <button class="chip is-active" data-filter="all" role="tab" aria-selected="true">Все</button>
+        <button class="chip" data-filter="videos" role="tab" aria-selected="false">Разборы приёмов</button>
+        <button class="chip" data-filter="1" role="tab" aria-selected="false">Взрослая группа</button>
+        <button class="chip" data-filter="2" role="tab" aria-selected="false">Детская группа</button>
+      </div>
+      <div class="tiles" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- 6. Соревнования -->
+  <section class="section" id="competitions">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="section__num">06</p>
+        <h2>Соревнования</h2>
+        <p class="section__lead">Панкратион, ММА, джиу-джитсу и боевое самбо. Команда выезжает на турниры, а участие согласуется с тренером.</p>
+      </div>
+      <div id="competitionList"></div>
+    </div>
+  </section>
+
+  <!-- 7. Мерч -->
+  <section class="section" id="merch">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="section__num">07</p>
+        <h2>Мерч клуба</h2>
+        <p class="section__lead">Одежда Blade Members Club. Выберите размер, и заказ уйдёт тренеру в мессенджер. Забрать можно в зале.</p>
+      </div>
+      <div class="merch" id="merchGrid"></div>
+    </div>
+  </section>
+
+  <!-- 8. Отзывы -->
+  <section class="section section--dark" id="reviews">
+    <div class="wrap">
+      <div class="section__head section__head--row">
+        <div>
+          <p class="section__num">08</p>
+          <h2>Отзывы</h2>
+        </div>
+        <div class="rating" id="rating"></div>
+      </div>
+      <div class="reviews" id="reviewList"></div>
+    </div>
+  </section>
+
+  <!-- 9. Приложение клуба -->
+  <section class="section" id="app">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="section__num">09</p>
+        <h2>Клуб в одном кабинете</h2>
+        <p class="section__lead">Расписание, оплаты, посещаемость и связь с тренером без переписки в чатах. Зарегистрируйтесь и получите свой раздел.</p>
+      </div>
+      <div class="roles">
+        <article class="role">
+          <h3>Тренер</h3>
+          <ul>
+            <li>Видит, кто оплатил абонемент, и отмечает оплату и посещаемость</li>
+            <li>Получает заявки на пробное и сообщения родителей</li>
+            <li>Загружает 15-секундные разборы приёмов</li>
+          </ul>
+        </article>
+        <article class="role">
+          <h3>Спортсмен</h3>
+          <ul>
+            <li>Статус абонемента и срок оплаты</li>
+            <li>Дневник веса и дневник посещений с диаграммой</li>
+            <li>Разборы приёмов с пропущенных тренировок</li>
+          </ul>
+        </article>
+        <article class="role">
+          <h3>Родитель</h3>
+          <ul>
+            <li>Кнопки «Опоздаем», «Заболел» без звонков тренеру</li>
+            <li>Посещаемость ребёнка и фото группы</li>
+            <li>Заказ мерча с выбором размера</li>
+          </ul>
+        </article>
+      </div>
+      <a class="btn" href="/cabinet.html">Войти или зарегистрироваться</a>
+    </div>
+  </section>
+
+  <!-- 10. Контакты -->
+  <section class="section section--tint" id="contacts">
+    <div class="wrap contacts">
+      <div>
+        <p class="section__num">10</p>
+        <h2>Контакты</h2>
+        <dl class="contacts__list" id="contactList"></dl>
+        <div class="contacts__actions" id="contactActions"></div>
+      </div>
+      <a class="map" id="mapLink" target="_blank" rel="noopener" aria-label="Открыть клуб на карте 2ГИС">
+        <span class="map__pin"></span>
+        <span class="map__label">ул. Гоголя, 15<br><small>ТЦ «Юпитер», 7 этаж</small></span>
+        <span class="map__open">Открыть в 2ГИС</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__row">
+    <span class="brand brand--light">BLADE<span>TEAM</span></span>
+    <span>Клуб смешанных единоборств, Новосибирск</span>
+    <span>© 2026 Blade Team</span>
+  </div>
+</footer>
+
+<dialog class="media-dialog" id="mediaDialog" aria-label="Просмотр">
+  <button class="media-dialog__close" id="mediaClose" aria-label="Закрыть">×</button>
+  <div class="media-dialog__body" id="mediaBody"></div>
+  <p class="media-dialog__title" id="mediaTitle"></p>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/js/site.js"></script>
+</body>
+</html>
